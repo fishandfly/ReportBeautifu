@@ -1,0 +1,469 @@
+:root {
+    --bg-color: #f1f5f9;
+    --bg-gradient-start: #f8fafc;
+    --bg-gradient-end: #e2e8f0;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --accent-color: #0ea5e9;
+    --accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+    --shadow-glow: 0 10px 40px -10px rgba(14, 165, 233, 0.15);
+    --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Noto Sans SC', 'Inter', sans-serif;
+    background-color: #f1f5f9;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Dynamic Background Blobs */
+.bg-blob {
+    position: fixed;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, rgba(59, 130, 246, 0.05) 70%, transparent 100%);
+    filter: blur(100px);
+    border-radius: 50%;
+    z-index: -1;
+    animation: move 25s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    top: -20%;
+    left: -20%;
+}
+
+.blob-2 {
+    bottom: -20%;
+    right: -20%;
+    animation-duration: 35s;
+    animation-delay: -5s;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+}
+
+.blob-3 {
+    top: 40%;
+    left: 30%;
+    width: 500px;
+    height: 500px;
+    background: rgba(99, 102, 241, 0.08);
+    animation-duration: 45s;
+}
+
+@keyframes move {
+    from {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+
+    to {
+        transform: translate(150px, 150px) scale(1.2) rotate(30deg);
+    }
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    width: 100%;
+    max-width: 1400px;
+    /* Wider for detailed charts */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+    margin-bottom: 1rem;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    background: var(--accent-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+    position: relative;
+    padding-left: 1rem;
+}
+
+.header h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 70%;
+    background: var(--accent-gradient);
+    border-radius: 4px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 0.5rem 1rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent-gradient);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary svg {
+    width: 18px;
+    height: 18px;
+}
+
+.controls label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Custom Select */
+.select-wrapper {
+    position: relative;
+    min-width: 250px;
+}
+
+.select-wrapper::after {
+    content: '▼';
+    font-size: 0.7rem;
+    color: var(--accent-color);
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+select {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 12px;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1.1rem;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+select:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+}
+
+/* Chart Card */
+.chart-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: 30px;
+    padding: 1.2rem;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+    /* Breathing effect */
+    animation: breathing 8s ease-in-out infinite;
+    min-height: 800px;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 40px 120px -20px rgba(0, 0, 0, 0.12),
+        0 20px 40px -10px rgba(0, 0, 0, 0.05);
+    /* Multi-layered soft shadow */
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.chart-card.has-table {
+    padding-bottom: 0;
+}
+
+/* Glossy sheen overlay - Enhanced Version */
+.chart-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(to right,
+            transparent,
+            rgba(255, 255, 255, 0.4),
+            transparent);
+    transform: rotate(25deg);
+    pointer-events: none;
+    animation: sheen 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    z-index: 10;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: flex-end;
+    /* Align status to right since title is gone */
+    align-items: center;
+    margin-bottom: 0.5rem;
+    /* Reduce margin */
+    padding-bottom: 0;
+    border-bottom: none;
+    /* remove border */
+}
+
+.chart-header h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    background: rgba(14, 165, 233, 0.1);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 0 rgba(14, 165, 233, 0.4);
+    animation: pulse 2s infinite;
+}
+
+.chart-area {
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+}
+
+/* Animations */
+@keyframes breathing {
+    0% {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        transform: translateY(0);
+    }
+
+    50% {
+        box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.15);
+        transform: translateY(-3px);
+    }
+
+    100% {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(14, 165, 233, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes sheen {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.5;
+    }
+
+    40% {
+        left: 200%;
+        opacity: 0;
+    }
+
+    100% {
+        left: 200%;
+        opacity: 0;
+    }
+}
+
+/* ApexCharts customization Overrides for Light Mode */
+.apexcharts-tooltip {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(226, 232, 240, 1) !important;
+    color: #0f172a !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+}
+
+.apexcharts-tooltip-title {
+    background: #f1f5f9 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    font-family: inherit !important;
+    font-weight: 600 !important;
+}
+
+.apexcharts-text {
+    fill: var(--text-secondary) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 500 !important;
+}
+
+.apexcharts-gridline {
+    stroke: #e2e8f0 !important;
+    stroke-dasharray: 4;
+}
+
+.apexcharts-legend-text {
+    color: var(--text-primary) !important;
+    font-family: inherit !important;
+    font-weight: 500 !important;
+}
+
+.apexcharts-bar-area {
+    filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+/* Data Table Styles - Merged Mode */
+.table-container {
+    margin-top: 0;
+    overflow-x: auto;
+    border-radius: 0 0 30px 30px;
+    border: none;
+    background: rgba(255, 255, 255, 0.4);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    text-align: left;
+    table-layout: fixed;
+    /* 强制等宽分配以对齐柱子 */
+}
+
+.data-table th {
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--text-primary);
+    font-weight: 700;
+    padding: 1.5rem 1rem;
+    /* 增加上下内边距 */
+    border-bottom: 2px solid rgba(14, 165, 233, 0.2);
+}
+
+.data-table td {
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-family: 'Roboto Mono', 'Inter', monospace;
+    /* Monospaced numbers for alignment */
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tr:hover {
+    background: rgba(99, 102, 241, 0.05);
+    /* Subtle Indigo Glow */
+    box-shadow: inset 4px 0 0 var(--accent-color);
+}
+
+.data-table tr:nth-child(even) {
+    background: rgba(0, 0, 0, 0.01);
+}
+
+.data-table .highlight {
+    font-weight: 800;
+    color: var(--accent-color);
+}
+
+.legend-marker {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
